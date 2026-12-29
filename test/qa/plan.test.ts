@@ -57,4 +57,18 @@ describe("planQa", () => {
     const full = parseConfig({ qa: { mode: "full" } }).qa;
     expect(planQa({ classification: classifyFiles(files("src/a.ts")), config: full }).mode).toBe("full");
   });
+
+  it.each([
+    ["Go", "internal/server_test.go"],
+    ["Python", "test_login.py"],
+    ["Ruby", "spec/user_spec.rb"],
+  ])("runs only unit QA for %s test-only changes", (_language, filename) => {
+    const classification = classifyFiles(files(filename));
+
+    const plan = planQa({ classification, config: qa });
+
+    expect(classification.categories).toEqual(["tests"]);
+    expect(plan.mode).toBe("targeted");
+    expect(plan.suites).toEqual(["unit"]);
+  });
 });

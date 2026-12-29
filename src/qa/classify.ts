@@ -7,7 +7,7 @@ import picomatch from "picomatch";
  */
 export const DEFAULT_CATEGORY_GLOBS: Record<string, string[]> = {
   docs: ["**/*.md", "**/*.mdx", "**/*.rst", "docs/**", "**/LICENSE*", "**/CHANGELOG*"],
-  tests: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**", "test/**", "tests/**", "e2e/**", "cypress/**", "playwright/**"],
+  tests: ["**/*.test.*", "**/*.spec.*", "**/*_test.go", "**/test_*.py", "**/*_test.py", "**/conftest.py", "**/*_spec.rb", "**/spec/**", "**/__tests__/**", "test/**", "tests/**", "e2e/**", "cypress/**", "playwright/**"],
   dependencies: [
     "**/package.json",
     "**/package-lock.json",

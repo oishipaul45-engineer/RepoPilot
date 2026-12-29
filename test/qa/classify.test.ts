@@ -26,4 +26,33 @@ describe("classifyFiles", () => {
     const c = classifyFiles(files("src/payments/charge.ts"), { payments: ["src/payments/**"] });
     expect(c.byCategory).toEqual({ payments: ["src/payments/charge.ts"] });
   });
+
+  it("classifies Go, Python and Ruby test files correctly", () => {
+    const c = classifyFiles(files(
+      "internal/server_test.go",
+      "test_login.py",
+      "src/login_test.py",
+      "conftest.py",
+      "spec/user_spec.rb",
+      "spec/models/account.rb",
+      "src/account_spec.rb",
+      "src/latest.py",
+      "src/contest.go",
+    ));
+
+    expect(c.byCategory.tests).toEqual([
+      "internal/server_test.go",
+      "test_login.py",
+      "src/login_test.py",
+      "conftest.py",
+      "spec/user_spec.rb",
+      "spec/models/account.rb",
+      "src/account_spec.rb",
+    ]);
+
+    expect(c.byCategory.core).toEqual([
+      "src/latest.py",
+      "src/contest.go",
+    ]);
+  });
 });
